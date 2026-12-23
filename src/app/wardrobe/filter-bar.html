@@ -1,0 +1,23 @@
+@for (select of selects; track select.name) {
+  <label>
+    {{ select.label }}
+    <select #box (change)="changed.emit({ name: select.name, value: box.value })">
+      <option value="" [selected]="!filters()[select.name]">All</option>
+      @for (option of select.options; track option) {
+        <option [value]="option" [selected]="filters()[select.name] === option">
+          {{ option }}
+        </option>
+      }
+    </select>
+  </label>
+}
+<label>
+  Sort by
+  <select #order (change)="changed.emit({ name: 'sort', value: order.value })">
+    @for (option of orders; track option.value) {
+      <option [value]="option.value" [selected]="(sort() ?? '') === option.value">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+</label>

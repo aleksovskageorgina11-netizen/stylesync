@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+h2 {
+  margin: 0.6rem 0 0.1rem;
+  font-size: 1.1rem;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Stretches the link over the whole card, so the photo is clickable too. */
+a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+p {
+  margin: 0;
+}

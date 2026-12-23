@@ -1,0 +1,5 @@
+<app-item-photo [item]="item()" />
+<h2>
+  <a [routerLink]="['/wardrobe', item().id]">{{ item().name }}</a>
+</h2>
+<p>{{ item().category }} · <app-color-swatch [color]="item().color" /></p>

@@ -1,0 +1,5 @@
+@if (item().imageUrl; as url) {
+  <img [src]="url" [alt]="item().name" loading="lazy" />
+} @else {
+  <span>No photo</span>
+}

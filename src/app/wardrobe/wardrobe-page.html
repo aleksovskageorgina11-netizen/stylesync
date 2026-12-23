@@ -1,3 +1,26 @@
-<h1>Wardrobe</h1>
-<p>You have no clothes here yet. Add your first item to get started.</p>
-<a class="button" routerLink="/wardrobe/new">Add an item</a>
+<div class="title">
+  <h1>Wardrobe</h1>
+  <a class="button" routerLink="/wardrobe/new">Add an item</a>
+</div>
+
+@if (store.failed()) {
+  <p role="alert">
+    Your clothes could not be loaded. Check your internet connection and try again.
+  </p>
+  <button type="button" (click)="store.reload()">Try again</button>
+} @else if (store.isLoading() && store.items().length === 0) {
+  <p role="status">Loading your clothes…</p>
+} @else if (store.items().length === 0) {
+  <p>You have no clothes here yet. Add your first item to get started.</p>
+} @else {
+  <app-filter-bar [filters]="filters()" [sort]="sort()" (changed)="applyFilter($event)" />
+  <p role="status">Showing {{ visible().length }} of {{ store.items().length }} items</p>
+  <ul>
+    @for (item of visible(); track item.id) {
+      <li><app-item-card [item]="item" /></li>
+    }
+  </ul>
+  @if (visible().length === 0) {
+    <p>Nothing matches these filters. <a routerLink="/wardrobe">Show everything</a></p>
+  }
+}
