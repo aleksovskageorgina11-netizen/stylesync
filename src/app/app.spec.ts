@@ -1,24 +1,42 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
+import { appConfig } from './app.config';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+describe('StyleSync navigation', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: appConfig.providers });
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  // Opens an address and returns the heading the user sees.
+  async function headingAt(url: string): Promise<string | undefined> {
+    const harness = await RouterTestingHarness.create(url);
+    return harness.routeNativeElement?.querySelector('h1')?.textContent?.trim();
+  }
+
+  it('sends the empty address to the dashboard', async () => {
+    expect(await headingAt('/')).toBe('Today');
+    expect(TestBed.inject(Router).url).toBe('/dashboard');
   });
 
-  it('should render title', async () => {
+  it('passes the id from the address to the item page', async () => {
+    expect(await headingAt('/wardrobe/42')).toBe('Item 42');
+  });
+
+  it('opens the form at /wardrobe/new, not an item called "new"', async () => {
+    expect(await headingAt('/wardrobe/new')).toBe('Add an item');
+  });
+
+  it('shows the not found page for an unknown address', async () => {
+    expect(await headingAt('/no/such/page')).toBe('Page not found');
+  });
+
+  it('has a menu link to every main page', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, stylesync');
+    const page = fixture.nativeElement as HTMLElement;
+    const addresses = [...page.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
+    expect(addresses).toEqual(['/dashboard', '/wardrobe', '/outfits', '/favorites']);
   });
 });
