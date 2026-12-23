@@ -1,0 +1,7 @@
+<div [id]="errorId()" aria-live="polite">
+  @if (field().touched()) {
+    @for (error of field().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  }
+</div>

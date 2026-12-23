@@ -1,3 +1,36 @@
 <a routerLink="/wardrobe">Back to wardrobe</a>
-<h1>Item {{ id() }}</h1>
-<p>The photo and details of this item will be here.</p>
+
+@if (item(); as item) {
+  <div class="layout">
+    <app-item-photo [item]="item" />
+    <div>
+      <h1>{{ item.name }}</h1>
+      <dl>
+        <dt>Category</dt>
+        <dd>{{ item.category }}</dd>
+        <dt>Color</dt>
+        <dd><app-color-swatch [color]="item.color" /></dd>
+        <dt>Style</dt>
+        <dd>{{ item.style }}</dd>
+        <dt>Seasons</dt>
+        <dd>{{ item.seasons.join(', ') }}</dd>
+        <dt>Occasions</dt>
+        <dd>{{ item.occasions.join(', ') }}</dd>
+        <dt>Warmth</dt>
+        <dd>{{ warmth() }} ({{ item.warmth }} of 5)</dd>
+        <dt>Waterproof</dt>
+        <dd>{{ item.waterproof ? 'Yes' : 'No' }}</dd>
+      </dl>
+    </div>
+  </div>
+} @else if (store.failed()) {
+  <h1>Item</h1>
+  <p role="alert">This item could not be loaded. Check your internet connection and try again.</p>
+  <button type="button" (click)="store.reload()">Try again</button>
+} @else if (store.isLoading()) {
+  <h1>Item</h1>
+  <p role="status">Loading this item…</p>
+} @else {
+  <h1>Item not found</h1>
+  <p>It may have been removed from the wardrobe.</p>
+}

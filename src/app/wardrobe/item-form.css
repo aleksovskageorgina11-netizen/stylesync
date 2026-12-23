@@ -1,0 +1,36 @@
+form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 30rem;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+fieldset app-field-errors {
+  flex-basis: 100%;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+img {
+  width: 9rem;
+  margin-top: 0.5rem;
+  border-radius: 4px;
+}
+
+button {
+  justify-self: start;
+}

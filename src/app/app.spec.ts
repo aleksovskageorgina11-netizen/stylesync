@@ -3,15 +3,22 @@ import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
 import { appConfig } from './app.config';
+import { SUPABASE } from './shared/supabase';
+import { FakeSupabase, row } from './testing/fake-supabase';
 
 describe('StyleSync navigation', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: appConfig.providers });
+    const database = new FakeSupabase();
+    database.rows = [row({ id: '42', name: 'Navy blazer' })];
+    TestBed.configureTestingModule({
+      providers: [...appConfig.providers, { provide: SUPABASE, useValue: database.client }],
+    });
   });
 
   // Opens an address and returns the heading the user sees.
   async function headingAt(url: string): Promise<string | undefined> {
     const harness = await RouterTestingHarness.create(url);
+    await harness.fixture.whenStable();
     return harness.routeNativeElement?.querySelector('h1')?.textContent?.trim();
   }
 
@@ -21,7 +28,7 @@ describe('StyleSync navigation', () => {
   });
 
   it('passes the id from the address to the item page', async () => {
-    expect(await headingAt('/wardrobe/42')).toBe('Item 42');
+    expect(await headingAt('/wardrobe/42')).toBe('Navy blazer');
   });
 
   it('opens the form at /wardrobe/new, not an item called "new"', async () => {
