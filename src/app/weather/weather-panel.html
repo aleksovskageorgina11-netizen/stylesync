@@ -1,0 +1,28 @@
+<div class="now">
+  <div role="status">
+    <strong>{{ store.city().name }}</strong>
+    @if (store.current(); as weather) {
+      {{ weather.temperature }}°C, {{ weather.description }}
+    } @else if (store.failed()) {
+      The weather could not be loaded.
+    } @else {
+      Loading the weather…
+    }
+  </div>
+  @if (store.failed()) {
+    <button type="button" class="quiet" (click)="store.reload()">Try again</button>
+  }
+  <button
+    type="button"
+    class="quiet"
+    [attr.aria-expanded]="searching()"
+    (click)="searching.set(!searching())"
+  >
+    Change city
+  </button>
+</div>
+
+@if (searching()) {
+  <app-city-search (chosen)="choose($event)" />
+}
+<p class="source">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>

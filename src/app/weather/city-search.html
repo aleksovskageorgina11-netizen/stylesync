@@ -1,0 +1,23 @@
+<form (submit)="search($event, city.value)">
+  <label for="city">City</label>
+  <div class="row">
+    <input #city id="city" autocomplete="off" />
+    <button type="submit">Search</button>
+  </div>
+</form>
+
+<div role="status">
+  @if (cities.isLoading()) {
+    <p>Searching…</p>
+  } @else if (cities.error()) {
+    <p class="error">The search did not work. Please try again.</p>
+  } @else if (cities.hasValue()) {
+    @for (city of cities.value(); track $index) {
+      <button type="button" class="quiet" (click)="chosen.emit(city)">
+        {{ city.name }}{{ city.country ? ', ' + city.country : '' }}
+      </button>
+    } @empty {
+      <p>No city found with that name.</p>
+    }
+  }
+</div>

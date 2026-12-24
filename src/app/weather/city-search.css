@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  max-width: 24rem;
+  margin: 0.75rem 0;
+}
+
+.row {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.quiet {
+  display: block;
+  margin-top: 0.5rem;
+}

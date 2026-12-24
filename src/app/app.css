@@ -19,12 +19,6 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
-.quiet {
-  padding: 0.4rem 0.9rem;
-  background: transparent;
-  color: var(--accent);
-}
-
 .logo {
   color: var(--ink);
   font-family: var(--serif);
