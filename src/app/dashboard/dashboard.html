@@ -1,3 +1,36 @@
 <h1>Today</h1>
-<p>Your weather and outfit suggestions will appear here.</p>
-<a class="button" routerLink="/outfits">Plan an outfit</a>
+<app-weather-panel />
+
+@if (wardrobe.failed()) {
+  <p role="alert">
+    Your clothes could not be loaded. Check your internet connection and try again.
+  </p>
+  <button type="button" (click)="wardrobe.reload()">Try again</button>
+} @else if (wardrobe.isLoading() && wardrobe.items().length === 0) {
+  <p role="status">Loading your clothes…</p>
+} @else if (today(); as today) {
+  @if (today.missing.length > 0) {
+    <app-missing-pieces [missing]="today.missing" />
+  } @else {
+    <p>Best casual outfits for this weather. <a routerLink="/outfits">Plan another occasion</a></p>
+    @for (outfit of today.outfits; track $index) {
+      <app-outfit-card [outfit]="outfit" [title]="$first ? 'Wear this today' : 'Or this'" />
+    }
+  }
+} @else if (weather.failed()) {
+  <p>
+    You can still <a routerLink="/outfits">plan an outfit</a> by entering the temperature yourself.
+  </p>
+}
+
+@if (!wardrobe.failed() && !favorites.failed()) {
+  <ul>
+    <li>
+      <strong>{{ wardrobe.items().length }}</strong> <a routerLink="/wardrobe">in the wardrobe</a>
+    </li>
+    <li>
+      <strong>{{ favorites.outfits().length }}</strong>
+      <a routerLink="/favorites">saved as favorites</a>
+    </li>
+  </ul>
+}

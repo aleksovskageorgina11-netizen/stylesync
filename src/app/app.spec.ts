@@ -1,3 +1,4 @@
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -12,14 +13,20 @@ describe('StyleSync navigation', () => {
     database.loggedIn = true;
     database.rows = [row({ id: '42', name: 'Navy blazer' })];
     TestBed.configureTestingModule({
-      providers: [...appConfig.providers, { provide: SUPABASE, useValue: database.client }],
+      providers: [
+        ...appConfig.providers,
+        provideHttpClientTesting(),
+        { provide: SUPABASE, useValue: database.client },
+      ],
     });
   });
 
   // Opens an address and returns the heading the user sees.
   async function headingAt(url: string): Promise<string | undefined> {
     const harness = await RouterTestingHarness.create(url);
-    await harness.fixture.whenStable();
+    // Lets the fake database answer. The weather is never answered, so whenStable would not end.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    harness.detectChanges();
     return harness.routeNativeElement?.querySelector('h1')?.textContent?.trim();
   }
 
