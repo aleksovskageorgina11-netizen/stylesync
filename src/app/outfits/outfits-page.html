@@ -34,12 +34,7 @@
   <p role="status">Loading your clothes…</p>
 } @else if (result(); as result) {
   @if (result.missing.length > 0) {
-    <p role="status">
-      There is no complete outfit for this weather yet. The wardrobe still needs: {{ missing() }}.
-    </p>
-    @if (session.isLoggedIn()) {
-      <a class="button" routerLink="/wardrobe/new">Add an item</a>
-    }
+    <app-missing-pieces [missing]="result.missing" />
   } @else {
     <p role="status">Best outfits found: {{ result.outfits.length }}</p>
     @for (outfit of result.outfits; track $index) {

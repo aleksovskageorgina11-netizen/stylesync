@@ -1,0 +1,6 @@
+<p role="status">
+  There is no complete outfit for this weather yet. The wardrobe still needs: {{ names() }}.
+</p>
+@if (session.isLoggedIn()) {
+  <a class="button" routerLink="/wardrobe/new">Add an item</a>
+}

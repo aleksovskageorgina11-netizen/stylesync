@@ -1,15 +1,15 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
-import { RouterLink } from '@angular/router';
 import { Session } from '../auth/session';
 import { SaveButton } from '../favorites/save-button';
 import { FieldErrors } from '../shared/field-errors';
-import { Category, Occasion, OCCASIONS } from '../wardrobe/clothing-item';
+import { Occasion, OCCASIONS } from '../wardrobe/clothing-item';
 import { WardrobeStore } from '../wardrobe/wardrobe-store';
 import { CurrentWeather } from '../weather/open-meteo';
 import { WeatherPanel } from '../weather/weather-panel';
 import { WeatherStore } from '../weather/weather-store';
 import { generateOutfits } from './engine/generate-outfits';
+import { MissingPieces } from './missing-pieces';
 import { OutfitCard } from './outfit-card';
 
 interface Plan {
@@ -21,18 +21,9 @@ interface Plan {
 
 const START: Plan = { occasion: 'casual', temperature: 5, raining: false };
 
-const CATEGORY_NAMES: Record<Category, string> = {
-  top: 'a top',
-  bottom: 'a bottom',
-  dress: 'a dress',
-  outerwear: 'a coat or jacket',
-  shoes: 'shoes',
-  accessory: 'an accessory',
-};
-
 @Component({
   selector: 'app-outfits-page',
-  imports: [RouterLink, FormField, FieldErrors, OutfitCard, SaveButton, WeatherPanel],
+  imports: [FormField, FieldErrors, MissingPieces, OutfitCard, SaveButton, WeatherPanel],
   templateUrl: './outfits-page.html',
   styleUrl: './outfits-page.css',
 })
@@ -72,8 +63,4 @@ export class OutfitsPage {
       count: 3,
     });
   });
-
-  protected readonly missing = computed(() =>
-    (this.result()?.missing ?? []).map((category) => CATEGORY_NAMES[category]).join(', '),
-  );
 }
