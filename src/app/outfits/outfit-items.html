@@ -1,0 +1,8 @@
+<ul>
+  @for (item of items(); track item.id) {
+    <li>
+      <app-item-photo [item]="item" />
+      <a [routerLink]="['/wardrobe', item.id]">{{ item.name }}</a>
+    </li>
+  }
+</ul>

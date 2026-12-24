@@ -3,17 +3,12 @@
   <p>{{ outfit().score }} of 100 points</p>
 </header>
 
-<ul class="items">
-  @for (item of outfit().items; track item.id) {
-    <li>
-      <app-item-photo [item]="item" />
-      <a [routerLink]="['/wardrobe', item.id]">{{ item.name }}</a>
-    </li>
-  }
-</ul>
+<app-outfit-items [items]="outfit().items" />
 
 <ul class="reasons">
   @for (reason of outfit().reasons; track reason) {
     <li>{{ reason }}</li>
   }
 </ul>
+
+<ng-content />
