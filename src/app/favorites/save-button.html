@@ -1,0 +1,12 @@
+@if (saved()) {
+  <p role="status">Saved in your favorites</p>
+} @else {
+  <p>
+    <button type="button" class="quiet" [disabled]="saving()" (click)="save()">
+      {{ saving() ? 'Saving…' : 'Save to favorites' }}
+    </button>
+  </p>
+}
+@if (failed()) {
+  <p role="alert" class="error">The outfit could not be saved. Please try again.</p>
+}

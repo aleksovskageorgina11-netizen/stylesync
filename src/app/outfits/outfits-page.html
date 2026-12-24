@@ -43,7 +43,11 @@
   } @else {
     <p role="status">Best outfits found: {{ result.outfits.length }}</p>
     @for (outfit of result.outfits; track $index) {
-      <app-outfit-card [outfit]="outfit" [title]="'Outfit ' + ($index + 1)" />
+      <app-outfit-card [outfit]="outfit" [title]="'Outfit ' + ($index + 1)">
+        @if (session.isLoggedIn()) {
+          <app-save-button [items]="outfit.items" [occasion]="form.occasion().value()" />
+        }
+      </app-outfit-card>
     }
   }
 }

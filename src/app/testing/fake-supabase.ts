@@ -21,6 +21,7 @@ export function row(changes: Record<string, unknown> = {}): Record<string, unkno
 /** Stands in for the real database. Tests decide the rows, and can see what was saved. */
 export class FakeSupabase {
   rows: Record<string, unknown>[] = [];
+  favorites: Record<string, unknown>[] = [];
   error: Error | null = null;
   readonly inserted: unknown[] = [];
 
@@ -36,14 +37,26 @@ export class FakeSupabase {
       signInWithPassword: async () => ({ data: this.#session, error: this.loginError }),
       signOut: async () => ({ error: null }),
     },
-    from: () => ({
+    from: (table: string) => ({
       select: () => ({
-        order: async () => ({ data: this.error ? null : this.rows, error: this.error }),
+        order: async () => ({
+          data: this.error ? null : table === 'favorite_outfits' ? this.favorites : this.rows,
+          error: this.error,
+        }),
       }),
-      insert: async (value: unknown) => {
+      insert: async (value: Record<string, unknown>) => {
         if (!this.error) this.inserted.push(value);
+        if (!this.error && table === 'favorite_outfits') {
+          this.favorites = [...this.favorites, { id: 'new', ...value }];
+        }
         return { error: this.error };
       },
+      delete: () => ({
+        eq: async (_column: string, id: string) => {
+          if (!this.error) this.favorites = this.favorites.filter((f) => f['id'] !== id);
+          return { error: this.error };
+        },
+      }),
     }),
   } as unknown as SupabaseClient;
 }

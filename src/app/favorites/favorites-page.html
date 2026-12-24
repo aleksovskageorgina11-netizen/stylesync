@@ -1,3 +1,42 @@
 <h1>Favorites</h1>
-<p>You have not saved any outfits yet.</p>
-<a class="button" routerLink="/outfits">Find an outfit</a>
+
+@if (removeFailed()) {
+  <p role="alert" class="error">The outfit could not be removed. Please try again.</p>
+}
+
+@if (failed()) {
+  <p role="alert">
+    The favorites could not be loaded. Check your internet connection and try again.
+  </p>
+  <button type="button" (click)="reload()">Try again</button>
+} @else if (isLoading() && outfits().length === 0) {
+  <p role="status">Loading the favorites…</p>
+} @else {
+  @for (outfit of outfits(); track outfit.id) {
+    <section [attr.aria-label]="outfit.name">
+      <header>
+        <div>
+          <h2>{{ outfit.name }}</h2>
+          <p>{{ outfit.occasion }}</p>
+        </div>
+        @if (session.isLoggedIn()) {
+          <button
+            type="button"
+            class="quiet"
+            [attr.aria-label]="'Remove ' + outfit.name"
+            (click)="remove(outfit.id)"
+          >
+            Remove
+          </button>
+        }
+      </header>
+      <app-outfit-items [items]="outfit.items" />
+      @if (outfit.isIncomplete && !isLoading()) {
+        <p>Some pieces of this outfit are no longer in the wardrobe.</p>
+      }
+    </section>
+  } @empty {
+    <p>There are no saved outfits yet.</p>
+    <a class="button" routerLink="/outfits">Find an outfit</a>
+  }
+}

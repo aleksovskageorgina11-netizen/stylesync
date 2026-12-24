@@ -2,6 +2,7 @@ import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { form, FormField, max, min, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { Session } from '../auth/session';
+import { SaveButton } from '../favorites/save-button';
 import { FieldErrors } from '../shared/field-errors';
 import { Category, Occasion, OCCASIONS } from '../wardrobe/clothing-item';
 import { WardrobeStore } from '../wardrobe/wardrobe-store';
@@ -31,7 +32,7 @@ const CATEGORY_NAMES: Record<Category, string> = {
 
 @Component({
   selector: 'app-outfits-page',
-  imports: [RouterLink, FormField, FieldErrors, OutfitCard, WeatherPanel],
+  imports: [RouterLink, FormField, FieldErrors, OutfitCard, SaveButton, WeatherPanel],
   templateUrl: './outfits-page.html',
   styleUrl: './outfits-page.css',
 })

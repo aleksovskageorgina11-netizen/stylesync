@@ -67,7 +67,7 @@ describe('Outfits page', () => {
   /** The names of the pieces in each suggested outfit. */
   const outfits = () =>
     [...page().querySelectorAll('app-outfit-card')].map((card) =>
-      [...card.querySelectorAll('.items a')].map((a) => a.textContent).join('+'),
+      [...card.querySelectorAll('li a')].map((a) => a.textContent).join('+'),
     );
 
   async function change(id: string, value: string): Promise<void> {

@@ -1,0 +1,16 @@
+section {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2,
+header p {
+  margin: 0;
+}
