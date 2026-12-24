@@ -4,6 +4,7 @@ describe('clashes', () => {
   it('works in both directions', () => {
     expect(clashes('red', 'pink')).toBe(true);
     expect(clashes('pink', 'red')).toBe(true);
+        expect(clashes('brown', 'purple')).toBe(true);
   });
 
   it('lets a color go with itself and with colors that are not on the list', () => {
