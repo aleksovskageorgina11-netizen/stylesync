@@ -9,6 +9,7 @@ import { FakeSupabase, row } from './testing/fake-supabase';
 describe('StyleSync navigation', () => {
   beforeEach(() => {
     const database = new FakeSupabase();
+    database.loggedIn = true;
     database.rows = [row({ id: '42', name: 'Navy blazer' })];
     TestBed.configureTestingModule({
       providers: [...appConfig.providers, { provide: SUPABASE, useValue: database.client }],

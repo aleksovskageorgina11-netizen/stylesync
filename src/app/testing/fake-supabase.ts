@@ -24,7 +24,18 @@ export class FakeSupabase {
   error: Error | null = null;
   readonly inserted: unknown[] = [];
 
+  /** Tests set this to start as the owner instead of as a visitor. */
+  loggedIn = false;
+  loginError: { code: string } | null = null;
+  readonly #session = { user: { id: 'owner' } };
+
   readonly client = {
+    auth: {
+      getSession: async () => ({ data: { session: this.loggedIn ? this.#session : null } }),
+      onAuthStateChange: () => undefined,
+      signInWithPassword: async () => ({ data: this.#session, error: this.loginError }),
+      signOut: async () => ({ error: null }),
+    },
     from: () => ({
       select: () => ({
         order: async () => ({ data: this.error ? null : this.rows, error: this.error }),

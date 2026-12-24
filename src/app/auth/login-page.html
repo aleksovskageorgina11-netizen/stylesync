@@ -1,0 +1,35 @@
+<h1>Log in</h1>
+<p>Only the owner of this wardrobe can add clothes. Everyone else can look around.</p>
+
+<form [formRoot]="form">
+  <div>
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      autocomplete="username"
+      [formField]="form.email"
+      aria-describedby="email-errors"
+    />
+    <app-field-errors [field]="form.email()" errorId="email-errors" />
+  </div>
+
+  <div>
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      [formField]="form.password"
+      aria-describedby="password-errors"
+    />
+    <app-field-errors [field]="form.password()" errorId="password-errors" />
+  </div>
+
+  @for (error of form().errors(); track error.kind) {
+    <p role="alert" class="error">{{ error.message }}</p>
+  }
+  <button type="submit" [disabled]="form().submitting()">
+    {{ form().submitting() ? 'Logging in…' : 'Log in' }}
+  </button>
+</form>

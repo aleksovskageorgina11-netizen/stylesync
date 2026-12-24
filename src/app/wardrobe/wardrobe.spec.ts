@@ -11,6 +11,7 @@ describe('Wardrobe pages', () => {
 
   beforeEach(() => {
     database = new FakeSupabase();
+    database.loggedIn = true;
     TestBed.configureTestingModule({
       providers: [...appConfig.providers, { provide: SUPABASE, useValue: database.client }],
     });
@@ -51,9 +52,9 @@ describe('Wardrobe pages', () => {
     await harness.fixture.whenStable();
   }
 
-  it('invites the user to add a first item when the wardrobe is empty', async () => {
+  it('says so when the wardrobe is empty', async () => {
     await open('/wardrobe');
-    expect(page().textContent).toContain('You have no clothes here yet');
+    expect(page().textContent).toContain('There are no clothes here yet');
   });
 
   it('shows an error, and loads the clothes on "Try again"', async () => {

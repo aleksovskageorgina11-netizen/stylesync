@@ -1,6 +1,8 @@
 <div class="title">
   <h1>Wardrobe</h1>
-  <a class="button" routerLink="/wardrobe/new">Add an item</a>
+  @if (session.isLoggedIn()) {
+    <a class="button" routerLink="/wardrobe/new">Add an item</a>
+  }
 </div>
 
 @if (store.failed()) {
@@ -11,7 +13,7 @@
 } @else if (store.isLoading() && store.items().length === 0) {
   <p role="status">Loading your clothes…</p>
 } @else if (store.items().length === 0) {
-  <p>You have no clothes here yet. Add your first item to get started.</p>
+  <p>There are no clothes here yet.</p>
 } @else {
   <app-filter-bar [filters]="filters()" [sort]="sort()" (changed)="applyFilter($event)" />
   <p role="status">Showing {{ visible().length }} of {{ store.items().length }} items</p>

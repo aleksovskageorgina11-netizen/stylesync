@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { loginGuard } from './auth/login-guard';
 
 // The router uses the first route that matches, so the order matters.
 // loadComponent downloads a page's code only when the user first opens it.
@@ -18,6 +19,7 @@ export const routes: Routes = [
     // Must stay above wardrobe/:id, or "new" would be read as an item id.
     path: 'wardrobe/new',
     title: 'Add an item | StyleSync',
+    canActivate: [loginGuard],
     loadComponent: () => import('./wardrobe/item-form').then((m) => m.ItemForm),
   },
   {
@@ -34,6 +36,11 @@ export const routes: Routes = [
     path: 'favorites',
     title: 'Favorites | StyleSync',
     loadComponent: () => import('./favorites/favorites-page').then((m) => m.FavoritesPage),
+  },
+  {
+    path: 'login',
+    title: 'Log in | StyleSync',
+    loadComponent: () => import('./auth/login-page').then((m) => m.LoginPage),
   },
   {
     // Matches every address, so it must be last.

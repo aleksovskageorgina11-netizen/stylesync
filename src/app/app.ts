@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Session } from './auth/session';
 
 @Component({
   selector: 'app-root',
@@ -8,10 +9,18 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
 })
 export class App {
+  protected readonly session = inject(Session);
+  readonly #router = inject(Router);
+
   protected readonly links = [
     { path: '/dashboard', label: 'Dashboard' },
     { path: '/wardrobe', label: 'Wardrobe' },
     { path: '/outfits', label: 'Outfits' },
     { path: '/favorites', label: 'Favorites' },
   ];
+
+  protected async logOut(): Promise<void> {
+    await this.session.logOut();
+    await this.#router.navigate(['/wardrobe']);
+  }
 }

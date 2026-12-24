@@ -10,6 +10,11 @@
       }}</a>
     }
   </nav>
+  @if (session.isLoggedIn()) {
+    <button type="button" class="quiet" (click)="logOut()">Log out</button>
+  } @else {
+    <a class="button quiet" routerLink="/login">Log in</a>
+  }
 </header>
 
 <main #main tabindex="-1">

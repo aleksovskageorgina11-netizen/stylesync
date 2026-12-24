@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Session } from '../auth/session';
 import { FilterBar, FilterChange } from './filter-bar';
 import { filterItems, ItemFilters, sortItems } from './filter-items';
 import { ItemCard } from './item-card';
@@ -13,6 +14,7 @@ import { WardrobeStore } from './wardrobe-store';
 })
 export class WardrobePage {
   protected readonly store = inject(WardrobeStore);
+  protected readonly session = inject(Session);
   readonly #router = inject(Router);
 
   // The filters live in the address (/wardrobe?color=navy), so a filtered list
