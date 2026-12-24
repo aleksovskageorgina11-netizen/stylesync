@@ -1,23 +1,75 @@
 ﻿23 December 2026
 
-~ What I worked on
-- Created the Angular project and added the pages, routes and menu
-- Put the code on GitHub and deployed the site on Netlify
-- Created the Supabase database and a folder for photos
-- Added the wardrobe page with filters, the item page and the form for adding clothes
-- Tested it by adding my first item, a black dress
+\~ What I worked on
 
-~ Decisions
-- Signal Forms instead of the reactive forms in my proposal.
-- No login, because I will do that tomorrow. The downside is that any visitor can add clothes.
-- Added warmth and waterproof to each item, because I wanted every outfit to have its own reasons.
+* Created the Angular project and added the pages, routes and menu
+* Put the code on GitHub and deployed the site on Netlify
+* Created the Supabase database and a folder for photos
+* Added the wardrobe page with filters, the item page and the form for adding clothes
+* Tested it by adding my first item, a black dress
 
-~ How I used AI
-- Claude wrote the first version of the code, the tests and the database rules.
-- I ran it, tested it, read which files Claude can give me solutions.
+\~ Decisions
 
-~ Problems
-- Netlify made my site Private at first. I fixed it by making it public.
+* Signal Forms instead of the reactive forms in my proposal.
+* No login, because I will do that tomorrow. The downside is that any visitor can add clothes.
+* Added warmth and waterproof to each item, because I wanted every outfit to have its own reasons.
 
-~ Next
-- Add more of my clothes and decide the rules for the outfit generator, add login.
+\~ How I used AI
+
+* Claude wrote the first version of the code, the tests and the database rules.
+* I ran it, tested it, read which files Claude can give me solutions.
+
+\~ Problems
+
+* Netlify made my site Private at first. I fixed it by making it public.
+
+\~ Next
+
+* Add more of my clothes and decide the rules for the outfit generator, add login.
+
+
+
+## 24 December
+
+### What I did
+
+* Start development log
+* Write first development log entries
+* Add weather rules for the outfit generator
+* Add color rules for the outfit generator
+* Build outfit combinations and find missing categories
+* Score outfits and suggest the best ones
+* Let only the owner change the wardrobe
+* Add login page and protect the item form
+* Add outfit card with photos, points and reasons
+* Suggest outfits for an occasion and the weather
+* Load current weather and search for a city
+* Use the real weather for outfit suggestions
+* Move outfit photos into a shared component
+* Save, view and remove favorite outfits
+* Move the missing clothes message into a shared component
+* Show weather and recommended outfits on the dashboard
+* Treat brown and purple as clashing colors
+* Added 11 clothes to my wardrobe, so now I have 16
+* Put the new version online and tested it
+
+### What was hard
+
+The hardest things today were the outfit generator and the login. I also had problems with matching the outfits.
+
+### What surprised me
+
+I was surprised that the app chose jeans over a stunning black dress.
+
+### What I am most proud of
+
+I'm most proud of the weather. You can add your city, and it tells you how cold or warm it is and suggests outfits.
+
+### My own decision
+
+I made brown and purple clash. I don't like purple, and I don't really experiment with colors.
+
+### How I used AI
+
+I used AI (Claude) to do the tests, AI helped me and explained few steps, while I added the clothes, tested the app and chose the color rule.
+
