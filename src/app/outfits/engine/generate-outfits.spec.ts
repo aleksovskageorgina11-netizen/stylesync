@@ -86,7 +86,7 @@ describe('generateOutfits', () => {
       weather: { temperature: 2, raining: true },
     });
     expect(ids(result)[0]).toBe('jumper+jeans+boots+coat');
-    expect(result.outfits[0].reasons).toContain('Ready for the rain.');
+    expect(result.outfits[0].reasons).toContain('Ready for wet weather.');
     expect(result.outfits[1].reasons).toContain('Not waterproof: suede shoes.');
   });
 

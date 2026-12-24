@@ -44,7 +44,7 @@ function explain(items: readonly ClothingItem[], weather: Weather, occasion: Occ
     );
     reasons.push(
       getsWet.length === 0
-        ? 'Ready for the rain.'
+        ? 'Ready for wet weather.'
         : `Not waterproof: ${getsWet.map((item) => item.name).join(', ')}.`,
     );
   }

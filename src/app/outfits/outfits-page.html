@@ -1,4 +1,5 @@
 <h1>Outfits</h1>
+<app-weather-panel />
 
 <div class="plan">
   <div>
@@ -21,7 +22,7 @@
     <app-field-errors [field]="form.temperature()" errorId="temperature-errors" />
   </div>
 
-  <label class="check"><input type="checkbox" [formField]="form.raining" /> It is raining</label>
+  <label class="check"><input type="checkbox" [formField]="form.raining" /> Rain or snow</label>
 </div>
 
 @if (store.failed()) {
