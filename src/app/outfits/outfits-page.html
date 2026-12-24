@@ -1,2 +1,48 @@
 <h1>Outfits</h1>
-<p>Choose an occasion and StyleSync will suggest what to wear.</p>
+
+<div class="plan">
+  <div>
+    <label for="occasion">Occasion</label>
+    <select id="occasion" [formField]="form.occasion">
+      @for (occasion of occasions; track occasion) {
+        <option [value]="occasion">{{ occasion }}</option>
+      }
+    </select>
+  </div>
+
+  <div>
+    <label for="temperature">Temperature (°C)</label>
+    <input
+      id="temperature"
+      type="number"
+      [formField]="form.temperature"
+      aria-describedby="temperature-errors"
+    />
+    <app-field-errors [field]="form.temperature()" errorId="temperature-errors" />
+  </div>
+
+  <label class="check"><input type="checkbox" [formField]="form.raining" /> It is raining</label>
+</div>
+
+@if (store.failed()) {
+  <p role="alert">
+    Your clothes could not be loaded. Check your internet connection and try again.
+  </p>
+  <button type="button" (click)="store.reload()">Try again</button>
+} @else if (store.isLoading() && store.items().length === 0) {
+  <p role="status">Loading your clothes…</p>
+} @else if (result(); as result) {
+  @if (result.missing.length > 0) {
+    <p role="status">
+      There is no complete outfit for this weather yet. The wardrobe still needs: {{ missing() }}.
+    </p>
+    @if (session.isLoggedIn()) {
+      <a class="button" routerLink="/wardrobe/new">Add an item</a>
+    }
+  } @else {
+    <p role="status">Best outfits found: {{ result.outfits.length }}</p>
+    @for (outfit of result.outfits; track $index) {
+      <app-outfit-card [outfit]="outfit" [title]="'Outfit ' + ($index + 1)" />
+    }
+  }
+}

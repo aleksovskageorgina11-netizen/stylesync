@@ -1,0 +1,20 @@
+.plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 14rem));
+  align-items: start;
+  gap: 1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+/* Lines the checkbox up with the fields, which have a label above them. */
+@media (min-width: 40rem) {
+  .check {
+    margin-top: 1.75rem;
+  }
+}
