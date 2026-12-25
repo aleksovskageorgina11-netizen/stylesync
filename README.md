@@ -9,11 +9,11 @@ Made by Georgina Aleksovska for Internet Programming, UACS 2026.
 ## What it does
 
 - **Dashboard:** today's weather and the two best casual outfits for it
-- **Wardrobe:** all clothes with photos, filters and sorting, and a page for each item
+- **Wardrobe:** all clothes with photos, filters and sorting, and a page for each item where the owner can edit or delete it
 - **Outfits:** suggestions for an occasion and the weather, with points and reasons
 - **Weather:** the current weather for a city you choose
 - **Favorites:** save outfits, look at them later and remove them
-- **Login:** everyone can look around, but only the owner can add clothes and save favorites
+- **Login:** everyone can look around, but only the owner can add, edit and delete clothes, and save favorites
 
 ## How the outfit generator works
 
@@ -25,6 +25,7 @@ The code is in `src/app/outfits/engine`. It is made of small functions, and each
 4. **Remove clashes:** drop outfits with colors that clash, such as red and pink, unless nothing else is left.
 5. **Score:** give each outfit up to 100 points.
 6. **Pick:** show the best ones, with a different top or dress each time when possible.
+7. **Add a bag:** choose one that is marked for the season and the occasion and goes with the colors. It doesn't change the points.
 
 | Part     | Points | What it checks                                                                       |
 | -------- | ------ | ------------------------------------------------------------------------------------ |
@@ -42,12 +43,14 @@ The code is in `src/app/outfits/engine`. It is made of small functions, and each
 
 ## Data
 
-There are two tables, created by `supabase/schema.sql`. The rules for who may change them are in `supabase/login.sql`.
+There are two tables, created by `supabase/schema.sql`. The rules for who may change them are in `supabase/login.sql` and `supabase/edit-and-delete.sql`.
 
 - `clothing_items`: name, category, color, seasons, occasions, style, warmth (1 to 5), waterproof and photo
 - `favorite_outfits`: name, occasion and the ids of the clothes in the outfit
 
 The database itself checks who is logged in, so the rules also hold for someone who goes around the website. The Supabase key in `src/app/shared/supabase.ts` is a publishable key, which is meant to be public.
+
+The clothes in the app are my own. Many of the photos are from shops.
 
 ## Run it on your computer
 
@@ -66,16 +69,16 @@ npm test
 
 ## What it can't do yet
 
-- Clothes can't be edited or deleted in the app, only in the database.
-- Bags and other accessories are in the wardrobe, but the generator doesn't use them.
+- There is only one owner. Other people can look around, but they can't make their own wardrobe.
+- It uses the weather at this moment, not the forecast for later in the day.
 
 ## How I used AI
 
 I used **Claude** (by Anthropic) through the whole project:
 
-- It helped me with the tests and the database rules, based on my proposal.
+- I wrote most of the code, and AI helped a lot with the tests and the database rules, based on my proposal.
 - It explained the steps and helped me fix problems.
-- It helped me write this README and the devlog.
+- It helped me write this README.
 
 I wrote the project idea and proposal, set up GitHub, Netlify and Supabase, added the clothes, tested the app on the live site, and added my own color rule (brown and purple clash).
 
