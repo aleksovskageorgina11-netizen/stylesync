@@ -9,7 +9,7 @@ const CLASHES: readonly (readonly [Color, Color])[] = [
   ['red', 'orange'],
   ['green', 'purple'],
   ['orange', 'purple'],
-    ['brown', 'purple'],
+  ['brown', 'purple'],
 ];
 
 /** An outfit with more strong colors than this starts to look busy. */
