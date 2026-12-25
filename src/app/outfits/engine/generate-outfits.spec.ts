@@ -127,4 +127,61 @@ describe('generateOutfits', () => {
     });
     expect(ids(result)).toEqual(['dress+sandals']);
   });
+
+  describe('accessories', () => {
+    const bag = (id: string, changes: Record<string, unknown> = {}) =>
+      item(id, 'accessory', changes);
+
+    it('adds a bag without changing the points, and explains it', () => {
+      const [best] = generate({ wardrobe: [...basics, bag('tote')] }).outfits;
+      expect(best.items.at(-1)?.id).toBe('tote');
+      expect(best.score).toBe(100);
+      expect(best.reasons.at(-1)).toBe('tote suits the occasion and the colors.');
+    });
+
+    it('leaves out bags for another season or occasion', () => {
+      const wardrobe = [
+        ...basics,
+        bag('beach bag', { seasons: ['summer'] }),
+        bag('clutch', { occasions: ['evening'] }),
+      ];
+      expect(ids(generate({ wardrobe }))).toEqual(['jumper+jeans+boots+coat']);
+    });
+
+    it('leaves out a bag that clashes or adds one strong color too many', () => {
+      const red = item('red jumper', 'top', { color: 'red' });
+      const blue = item('blue jeans', 'bottom', { color: 'blue' });
+      const wardrobe = [
+        red,
+        blue,
+        boots,
+        coat,
+        bag('pink bag', { color: 'pink' }),
+        bag('green bag', { color: 'green' }),
+      ];
+      expect(ids(generate({ wardrobe }))).toEqual(['red jumper+blue jeans+boots+coat']);
+    });
+
+    it('prefers a bag in a color of the outfit', () => {
+      const wardrobe = [...basics, bag('beige bag', { color: 'beige' }), bag('black bag')];
+      expect(ids(generate({ wardrobe }))).toEqual(['jumper+jeans+boots+coat+black bag']);
+    });
+
+    it('gives each outfit another bag, and repeats one only when there are too few', () => {
+      const shirt = item('shirt', 'top', { warmth: 3 });
+      const vest = item('vest', 'top', { warmth: 2 });
+      const wardrobe = [
+        ...basics,
+        shirt,
+        vest,
+        bag('beige bag', { color: 'beige' }),
+        bag('black bag'),
+      ];
+      expect(ids(generate({ wardrobe }))).toEqual([
+        'jumper+jeans+boots+coat+black bag',
+        'shirt+jeans+boots+coat+beige bag',
+        'vest+jeans+boots+coat+black bag',
+      ]);
+    });
+  });
 });

@@ -1,4 +1,5 @@
 import { Category, ClothingItem, Occasion } from '../../wardrobe/clothing-item';
+import { addAccessories } from './accessories';
 import { findClash } from './color-rules';
 import { buildCombinations, missingCategories } from './combinations';
 import { Outfit, scoreOutfit } from './score-outfit';
@@ -20,7 +21,7 @@ export interface OutfitResult {
   readonly missing: readonly Category[];
 }
 
-/** The outfit generator: keep what is wearable, combine it, score it and pick the best. */
+/** The outfit generator: keep what is wearable, combine it, score it, pick the best and add a bag. */
 export function generateOutfits(request: OutfitRequest): OutfitResult {
   const { wardrobe, weather, occasion, date, count } = request;
   const season = seasonOf(date);
@@ -33,7 +34,8 @@ export function generateOutfits(request: OutfitRequest): OutfitResult {
   const ranked = withoutClashes(buildCombinations(wearable, withCoat))
     .map((items) => scoreOutfit(items, weather, occasion))
     .sort((a, b) => b.score - a.score);
-  return { outfits: pickVaried(ranked, count), missing: [] };
+  const outfits = addAccessories(pickVaried(ranked, count), wardrobe, occasion, season);
+  return { outfits, missing: [] };
 }
 
 /** Removes outfits with clashing colors, unless that would leave nothing to suggest. */
