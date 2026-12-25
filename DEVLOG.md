@@ -7,12 +7,7 @@
 * Created the Angular project and added the pages, routes and menu
 * Put the code on GitHub and deployed the site on Netlify
 * Created the Supabase database and a folder for photos
-* Added the wagit add README.md
-* git commit -m "Describe editing, deleting and bags in the README"
-* git add DEVLOG.md
-* git commit -m "Add the devlog entry for 25 December"
-* git push
-* git statusrdrobe page with filters, the item page and the form for adding clothes
+* Added the wardrobe page with filters, the item page and the form for adding clothes
 * Tested it by adding my first item, a black dress
 
 ###### \~ Decisions
@@ -106,7 +101,7 @@ Some of my clothes never appeared in the outfits. Clothes that are not marked fo
 * I kept the points at 50 for weather, 30 for occasion and 20 for colors, because the results are good now.
 * I kept the season rule, because a summer dress in December would be a bad suggestion.
 * The bag does not change the points, because they are about the clothes. Each outfit gets a different bag when possible.
-* The app asks before it deletes an item, becase a deleted item cannot be brought back.
+* The app asks before it deletes an item, because a deleted item cannot be brought back.
 
 ###### \~ How I used AI
 
