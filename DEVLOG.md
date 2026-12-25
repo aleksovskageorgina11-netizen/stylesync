@@ -73,3 +73,40 @@ I made brown and purple clash. I don't like purple, and I don't really experimen
 
 I used AI (Claude) to do the tests, AI helped me and explained few steps, while I added the clothes, tested the app and chose the color rule.
 
+## 25 December, afternoon
+
+### What I did
+
+- Replaced the default README with my own
+- Added more clothes to my wardrobe, so now I have 36
+- Tested the live site on my phone and with only the keyboard, and everything worked
+- Changed the default Angular icon to a hanger and added a page description
+- Checked the project for unused code and tidied the formatting
+- Added Edit and Delete buttons for clothes, only for the owner
+- Added a matching bag to each outfit
+- There are 107 tests now, and all of them pass
+
+### Feedback from my professor
+
+He liked that the generator explains its scores and uses the real weather. He asked me to replace the README and to do the devlog using AI.
+
+### What I noticed
+
+Yesterday the black dress was only third for an evening out. Today it is first with 92 points, together with the Black Heels and the trench coat. The points did not change, only the clothes did.
+
+Some of my clothes never appeared in the outfits. Clothes that are not marked for winter are left out in December, and bags were not used at all. That is why the generator now adds a bag.
+
+### Decisions
+
+- I kept the points at 50 for weather, 30 for occasion and 20 for colors, because the results are good now.
+- I kept the season rule, because a summer dress in December would be a bad suggestion.
+- The bag does not change the points, because they are about the clothes. Each outfit gets a different bag when possible.
+- The app asks before it deletes an item, because a deleted item cannot be brought back.
+
+### How I used AI
+
+Claude wrote most of the code and tests in this project so far, including today's new features, the README and this devlog entry. It also made the icon. I chose what to add, ran the database script, tested everything with my own clothes and checked the texts.
+
+### Next
+
+- Practice explaining the generator, do a final check and submit the project
