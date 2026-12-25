@@ -21,16 +21,19 @@
         <dt>Waterproof</dt>
         <dd>{{ item.waterproof ? 'Yes' : 'No' }}</dd>
       </dl>
+      @if (session.isLoggedIn()) {
+        <p class="actions">
+          <a class="button" [routerLink]="['/wardrobe', item.id, 'edit']">Edit</a>
+          <button type="button" class="quiet" [disabled]="deleting()" (click)="remove(item)">
+            {{ deleting() ? 'Deleting…' : 'Delete' }}
+          </button>
+        </p>
+      }
+      @if (deleteFailed()) {
+        <p role="alert" class="error">The item could not be deleted. Please try again.</p>
+      }
     </div>
   </div>
-} @else if (store.failed()) {
-  <h1>Item</h1>
-  <p role="alert">This item could not be loaded. Check your internet connection and try again.</p>
-  <button type="button" (click)="store.reload()">Try again</button>
-} @else if (store.isLoading()) {
-  <h1>Item</h1>
-  <p role="status">Loading this item…</p>
 } @else {
-  <h1>Item not found</h1>
-  <p>It may have been removed from the wardrobe.</p>
+  <app-item-missing />
 }

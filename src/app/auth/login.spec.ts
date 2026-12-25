@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { App } from '../app';
 import { appConfig } from '../app.config';
 import { SUPABASE } from '../shared/supabase';
-import { FakeSupabase } from '../testing/fake-supabase';
+import { FakeSupabase, row } from '../testing/fake-supabase';
 
 describe('Logging in', () => {
   let database: FakeSupabase;
@@ -52,6 +52,17 @@ describe('Logging in', () => {
     expect(page().querySelector('h1')?.textContent).toBe('Wardrobe');
     expect(buttons()).toContain('Log in');
     expect(buttons()).not.toContain('Add an item');
+  });
+
+  it('does not let a visitor edit or delete an item', async () => {
+    database.rows = [row()];
+    await open('/wardrobe/1');
+    expect(page().querySelector('h1')?.textContent).toBe('Navy blazer');
+    expect(buttons()).not.toContain('Edit');
+    expect(buttons()).not.toContain('Delete');
+
+    await open('/wardrobe/1/edit');
+    expect(url()).toBe('/login?returnUrl=%2Fwardrobe%2F1%2Fedit');
   });
 
   it('sends a visitor from the form to the login page, and back after logging in', async () => {

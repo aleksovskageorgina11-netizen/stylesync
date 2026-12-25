@@ -142,4 +142,86 @@ describe('Wardrobe pages', () => {
     expect(page().querySelector('[role=alert]')?.textContent).toContain('could not be saved');
     expect(field('Name').value).toBe(' Rain coat ');
   });
+
+  const press = async (text: string): Promise<void> => {
+    [...page().querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await harness.fixture.whenStable();
+  };
+  const url = () => TestBed.inject(Router).url;
+  const photo = 'https://example.com/clothes/blazer.jpg';
+
+  it('opens the edit form with the saved values', async () => {
+    database.rows = [row({ waterproof: true })];
+    await open('/wardrobe/1/edit');
+    expect(page().querySelector('h1')?.textContent).toBe('Edit item');
+    expect(
+      ['Name', 'Category', 'Main color', 'Style', 'Warmth'].map((l) => field(l).value),
+    ).toEqual(['Navy blazer', 'outerwear', 'navy', 'elegant', '3']);
+    const checked = [...page().querySelectorAll('input:checked')].map((box) =>
+      box.closest('label')?.textContent?.trim(),
+    );
+    expect(checked).toEqual(['autumn', 'business', 'Waterproof']);
+  });
+
+  it('saves only the edited item, keeps its photo and returns to it', async () => {
+    database.rows = [row({ image_url: photo }), row({ id: '2', name: 'White shirt' })];
+    await open('/wardrobe/1/edit');
+    await change('Name', 'Blue blazer');
+    field('winter').click();
+    await submit();
+    expect(database.rows).toEqual([
+      row({ image_url: photo, name: 'Blue blazer', seasons: ['autumn', 'winter'] }),
+      row({ id: '2', name: 'White shirt' }),
+    ]);
+    expect(database.inserted).toEqual([]);
+    expect(database.deletedPhotos).toEqual([]);
+    expect(url()).toBe('/wardrobe/1');
+    expect(page().querySelector('h1')?.textContent).toBe('Blue blazer');
+  });
+
+  it('says so when the database refuses an edit', async () => {
+    database.rows = [row()];
+    database.blocksChanges = true;
+    await open('/wardrobe/1/edit');
+    await submit();
+    expect(page().querySelector('[role=alert]')?.textContent).toContain('could not be saved');
+    expect(url()).toBe('/wardrobe/1/edit');
+  });
+
+  it('does not offer a form for an item that does not exist', async () => {
+    database.rows = [row()];
+    await open('/wardrobe/99/edit');
+    expect(page().querySelector('h1')?.textContent).toBe('Item not found');
+    expect(page().querySelector('form')).toBeNull();
+  });
+
+  it('deletes an item and its photo after a yes', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    database.rows = [row({ image_url: photo }), row({ id: '2', name: 'White shirt' })];
+    await open('/wardrobe/1');
+    await press('Delete');
+    expect(url()).toBe('/wardrobe');
+    expect(names()).toEqual(['White shirt']);
+    expect(database.deletedPhotos).toEqual(['blazer.jpg']);
+  });
+
+  it('keeps the item after a no', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    database.rows = [row()];
+    await open('/wardrobe/1');
+    await press('Delete');
+    expect(database.rows).toEqual([row()]);
+    expect(url()).toBe('/wardrobe/1');
+  });
+
+  it('says so when the database refuses to delete, and keeps the photo', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    database.rows = [row({ image_url: photo })];
+    database.blocksChanges = true;
+    await open('/wardrobe/1');
+    await press('Delete');
+    expect(page().querySelector('[role=alert]')?.textContent).toContain('could not be deleted');
+    expect(database.deletedPhotos).toEqual([]);
+  });
 });

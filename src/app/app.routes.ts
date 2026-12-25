@@ -28,6 +28,12 @@ export const routes: Routes = [
     loadComponent: () => import('./wardrobe/item-detail').then((m) => m.ItemDetail),
   },
   {
+    path: 'wardrobe/:id/edit',
+    title: 'Edit item | StyleSync',
+    canActivate: [loginGuard],
+    loadComponent: () => import('./wardrobe/item-form').then((m) => m.ItemForm),
+  },
+  {
     path: 'outfits',
     title: 'Outfits | StyleSync',
     loadComponent: () => import('./outfits/outfits-page').then((m) => m.OutfitsPage),

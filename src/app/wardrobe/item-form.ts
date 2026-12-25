@@ -1,21 +1,39 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import { apply, form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { FieldErrors } from '../shared/field-errors';
 import { CATEGORIES, COLORS, OCCASIONS, SEASONS, STYLES, WARMTH_LABELS } from './clothing-item';
-import { emptyItem, itemSchema, toNewItem } from './item-schema';
+import { ItemMissing } from './item-missing';
+import { emptyItem, itemSchema, toFormModel, toNewItem } from './item-schema';
 import { resizePhoto } from './resize-photo';
 import { WardrobeStore } from './wardrobe-store';
 
+/** Adds a new item, or edits an existing one when the address has an id. */
 @Component({
   selector: 'app-item-form',
-  imports: [RouterLink, FormRoot, FormField, FieldErrors],
+  imports: [RouterLink, FormRoot, FormField, FieldErrors, ItemMissing],
   templateUrl: './item-form.html',
   styleUrl: './item-form.css',
 })
 export class ItemForm {
   readonly #store = inject(WardrobeStore);
   readonly #router = inject(Router);
+
+  // Filled in from /wardrobe/42/edit. Stays empty at /wardrobe/new.
+  readonly id = input<string>();
+  protected readonly item = computed(() => this.#store.find(this.id()));
+  protected readonly backLink = computed(() => {
+    const id = this.id();
+    return id === undefined ? ['/wardrobe'] : ['/wardrobe', id];
+  });
 
   protected readonly seasons = SEASONS;
   protected readonly occasions = OCCASIONS;
@@ -26,13 +44,22 @@ export class ItemForm {
     { name: 'style', label: 'Style', options: STYLES },
   ] as const;
 
-  protected readonly form = form(signal(emptyItem), (p) => apply(p, itemSchema), {
+  // Starts with the saved values, which may still be loading after a refresh.
+  readonly #model = linkedSignal(() => {
+    const item = this.item();
+    return item === undefined ? emptyItem : toFormModel(item);
+  });
+
+  protected readonly form = form(this.#model, (p) => apply(p, itemSchema), {
     // Runs on submit, but only when every rule passes.
     submission: {
       action: async (field) => {
         try {
-          await this.#store.add(toNewItem(field().value()), this.photo());
-          await this.#router.navigate(['/wardrobe']);
+          const item = this.item();
+          const values = toNewItem(field().value());
+          if (item === undefined) await this.#store.add(values, this.photo());
+          else await this.#store.update(item, values, this.photo());
+          await this.#router.navigate(this.backLink());
           return undefined;
         } catch (error) {
           console.error(error);
