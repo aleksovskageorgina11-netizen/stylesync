@@ -1,59 +1,82 @@
-# Stylesync
+# StyleSync – Smart Wardrobe & Outfit Planner
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+StyleSync keeps your clothes in one place and suggests outfits for today's weather and your occasion. It also explains why it chose each outfit.
 
-## Development server
+**Live site:** https://stylesync-georgina.netlify.app
 
-To start a local development server, run:
+Made by Georgina Aleksovska for Internet Programming, UACS 2026.
+
+## What it does
+
+- **Dashboard:** today's weather and the two best casual outfits for it
+- **Wardrobe:** all clothes with photos, filters and sorting, and a page for each item
+- **Outfits:** suggestions for an occasion and the weather, with points and reasons
+- **Weather:** the current weather for a city you choose
+- **Favorites:** save outfits, look at them later and remove them
+- **Login:** everyone can look around, but only the owner can add clothes and save favorites
+
+## How the outfit generator works
+
+The code is in `src/app/outfits/engine`. It is made of small functions, and each group has its own tests.
+
+1. **Filter:** keep the clothes that fit the season and the temperature.
+2. **Check:** if something is missing, for example shoes, tell the user what.
+3. **Combine:** make every outfit from a top and a bottom, or a dress, with shoes. Below 15°C, add a coat or jacket.
+4. **Remove clashes:** drop outfits with colors that clash, such as red and pink, unless nothing else is left.
+5. **Score:** give each outfit up to 100 points.
+6. **Pick:** show the best ones, with a different top or dress each time when possible.
+
+| Part     | Points | What it checks                                                                       |
+| -------- | ------ | ------------------------------------------------------------------------------------ |
+| Weather  | 50     | Is each piece warm enough, but not too warm? In rain, are coat and shoes waterproof? |
+| Occasion | 30     | How many pieces are marked for this occasion?                                        |
+| Colors   | 20     | Do the colors go together, without too many strong ones?                             |
+
+## Built with
+
+- **Angular 22** and **TypeScript**, with signals and Signal Forms
+- **Supabase** for the database, photos and login
+- **Open-Meteo** for the weather and city search
+- **Vitest** for the tests
+- **Netlify** for hosting
+
+## Data
+
+There are two tables, created by `supabase/schema.sql`. The rules for who may change them are in `supabase/login.sql`.
+
+- `clothing_items`: name, category, color, seasons, occasions, style, warmth (1 to 5), waterproof and photo
+- `favorite_outfits`: name, occasion and the ids of the clothes in the outfit
+
+The database itself checks who is logged in, so the rules also hold for someone who goes around the website. The Supabase key in `src/app/shared/supabase.ts` is a publishable key, which is meant to be public.
+
+## Run it on your computer
+
+You need Node.js and npm.
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Then open http://localhost:4200. To run the tests:
 
 ```bash
-ng generate component component-name
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## What it can't do yet
 
-```bash
-ng generate --help
-```
+- Clothes can't be edited or deleted in the app, only in the database.
+- Bags and other accessories are in the wardrobe, but the generator doesn't use them.
 
-## Building
+## How I used AI
 
-To build the project run:
+I used **Claude** (by Anthropic) through the whole project:
 
-```bash
-ng build
-```
+- It helped me with the tests and the database rules, based on my proposal.
+- It explained the steps and helped me fix problems.
+- It helped me write this README and the devlog.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+I wrote the project idea and proposal, set up GitHub, Netlify and Supabase, added the clothes, tested the app on the live site, and added my own color rule (brown and purple clash).
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`AGENTS.md` has the instructions the AI had to follow. `DEVLOG.md` shows how the project was made day by day.
