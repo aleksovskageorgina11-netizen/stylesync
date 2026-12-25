@@ -6,6 +6,9 @@ StyleSync keeps your clothes in one place and suggests outfits for today's weath
 
 Made by Georgina Aleksovska for Internet Programming, UACS 2026.
 
+## What I did
+I wrote the project idea and proposal, set up GitHub, Netlify and Supabase, added the clothes, tested the app on the live site, and added my own color rule (brown and purple clash).
+
 ## What it does
 
 - **Dashboard:** today's weather and the two best casual outfits for it
@@ -71,15 +74,13 @@ npm test
 
 - There is only one owner. Other people can look around, but they can't make their own wardrobe.
 - It uses the weather at this moment, not the forecast for later in the day.
-
 ## How I used AI
 
-I used **Claude** (by Anthropic) through the whole project:
+I used **Claude** through the whole project:
 
-- I wrote most of the code, and AI helped a lot with the tests and the database rules, based on my proposal.
+- Because i wrote most of the code, Claude was helping me a lot with the tests and the database rules, Claude also helped me with some of the codes when i got stuck.
 - It explained the steps and helped me fix problems.
 - It helped me write this README.
 
-I wrote the project idea and proposal, set up GitHub, Netlify and Supabase, added the clothes, tested the app on the live site, and added my own color rule (brown and purple clash).
 
 `AGENTS.md` has the instructions the AI had to follow. `DEVLOG.md` shows how the project was made day by day.
