@@ -7,9 +7,9 @@ export interface Weather {
 }
 
 /** Below this temperature every outfit needs a coat or jacket. */
-export const COAT_BELOW = 15;
+const COAT_BELOW = 15;
 /** Below this temperature the warmest clothes are best. */
-export const WARMEST_BELOW = 5;
+const WARMEST_BELOW = 5;
 
 /** An item may be this many warmth steps away from the ideal before it is ruled out. */
 const MAX_WARMTH_GAP = 2;
