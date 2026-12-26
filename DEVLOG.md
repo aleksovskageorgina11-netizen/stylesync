@@ -107,3 +107,35 @@ Some of my clothes never appeared in the outfits. Clothes that are not marked fo
 
 Claude helped me with the tests in this project so far, including today's new features. It also made the icon. I chose what to add, ran the database script, tested everything with my own clothes and checked the texts.
 
+
+
+##### *26 December, 3am*
+
+###### \~ What I did
+
+* Added sport as a new occasion, in the app and in the database
+* Added a button that shows more outfits
+* The generator now prefers clothes that were not in an earlier outfit
+* Added sport clothes to my wardrobe, such as leggings, sneakers and even a sport bag
+* Checked everything on the live site. All 111 tests pass
+
+###### \~ Why
+
+I have many clothes, but I saw only a few of them in the outfits. The page showed only 3 outfits, and the same shoes and coat could win every time. Now I can see more outfits with more of my clothes.
+
+###### \~ What I learned
+
+My computer and the live site use the same database. When I save something new, like sport, the live site needs the new code too, so I pushed it right away.
+
+###### \~ Result
+
+My first sport outfit got 97 of 100 points: a black sport jacket, pink leggings, white sneakers, a beige jacket and a sport bag.
+
+###### \~ How I used AI
+
+Claude wrote the code and the tests for the first feature. I had the ideas, ran the database script, added the clothes and tested it.
+
+###### \~ Next
+
+* Do a final check and submit the project
+
