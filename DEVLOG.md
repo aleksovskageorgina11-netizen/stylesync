@@ -172,7 +172,7 @@ I like the statistics and the packing list the most.
 
 ###### \~ How I used AI
 
-Claude wrote the code and the tests for these features. I chose the features and the looks, added the clothes and tested everything on my computer.
+Claude wrote some of the codes, I did the tests for the same features. Also I chose the features and the looks, added the clothes and tested everything on my computer.
 
 ###### \~ Next
 
