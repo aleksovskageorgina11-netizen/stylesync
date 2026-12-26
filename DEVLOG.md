@@ -139,3 +139,43 @@ Claude wrote the code and the tests for the first feature. I had the ideas, ran 
 
 * Do a final check and submit the project
 
+
+
+##### *26 December, afternoon*
+
+###### \~ What I did
+
+* Added three looks: elegant, soft and luxe. The app remembers the one I choose
+* Made a new dashboard with a greeting, a weather icon and the best outfit shown large
+* Added a statistics page. I have 75 pieces, and they make 4,068 possible outfits before coats and bags
+* Added a packing list that plans an outfit for each day of your trip
+* Changed the category of my sport jacket and gave one top a better name
+* There are 135 tests now, and all of them are passing
+
+
+
+###### \~ What I like most
+
+I like the statistics and the packing list the most.
+
+
+
+###### \~ What I noticed
+
+* The generator put a jacket under another jacket, because my sport jacket was saved as a top. I changed it to outerwear and added a T-shirt with long sleeves.
+* I planned 5 days in Dubai. I need only 8 pieces and no coat, because the list uses the same skirt, shoes and bag again.
+
+###### \~ Decisions
+
+* The packing list looks at the temperature and not at the month, because December is warm in some cities.
+* A trip can have 7 days at most and must start in the next 9 days, because the forecast does not reach further.
+
+###### \~ How I used AI
+
+Claude wrote the code and the tests for these features. I chose the features and the looks, added the clothes and tested everything on my computer.
+
+###### \~ Next
+
+* Do a final check and submit my project
+* If I had more time, I would add a weekly plan
+
