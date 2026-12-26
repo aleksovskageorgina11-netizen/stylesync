@@ -23,6 +23,7 @@ describe('Statistics page', () => {
       item('boots', 'shoes', 'black', ['casual']),
       item('heels', 'shoes', 'white', ['formal']),
       item('coat', 'outerwear', 'beige', ['casual']),
+      item('jacket', 'outerwear', 'gray', ['casual']),
     ];
     TestBed.configureTestingModule({
       providers: [
@@ -55,7 +56,7 @@ describe('Statistics page', () => {
     await open();
     // 2 tops with 1 bottom, and 1 dress, are 3 outfits. Each goes with 2 pairs of shoes.
     expect(texts('.totals li')).toEqual([
-      '7 pieces',
+      '8 pieces',
       '6 possible outfits, before coats and bags',
       'black is the main color',
     ]);
@@ -63,10 +64,10 @@ describe('Statistics page', () => {
 
   it('counts each group, most first', async () => {
     await open();
-    expect(rows('Colors')).toEqual(['black 3', 'white 2', 'beige 1', 'blue 1']);
+    expect(rows('Colors')).toEqual(['black 3', 'white 2', 'gray 1', 'beige 1', 'blue 1']);
     expect(rows('Categories')[0]).toBe('top 2');
-    expect(rows('Occasions')).toEqual(['casual 5', 'formal 3']);
-    expect(rows('Seasons')).toEqual(['autumn 7', 'winter 7']);
+    expect(rows('Occasions')).toEqual(['casual 6', 'formal 3']);
+    expect(rows('Seasons')).toEqual(['autumn 8', 'winter 8']);
     const bars = [...list('Colors').querySelectorAll<HTMLElement>('.bar')];
     expect(bars[0].style.width).toBe('100%');
     expect(parseFloat(bars[1].style.width)).toBeCloseTo(66.67, 1);

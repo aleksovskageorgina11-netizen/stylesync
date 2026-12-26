@@ -1,0 +1,84 @@
+<a routerLink="/dashboard">Back to the dashboard</a>
+<h1>Packing list</h1>
+<p>Choose where you are going. You get an outfit for each day and one list of what to pack.</p>
+
+<div class="trip">
+  <div>
+    <label for="first-day">First day</label>
+    <input
+      id="first-day"
+      type="date"
+      [formField]="form.firstDay"
+      aria-describedby="first-day-errors"
+    />
+    <app-field-errors [field]="form.firstDay()" errorId="first-day-errors" />
+  </div>
+  <div>
+    <label for="days">Days</label>
+    <input id="days" type="number" [formField]="form.days" aria-describedby="days-errors" />
+    <app-field-errors [field]="form.days()" errorId="days-errors" />
+  </div>
+  <div>
+    <label for="occasion">Occasion</label>
+    <select id="occasion" [formField]="form.occasion">
+      @for (occasion of occasions; track occasion) {
+        <option [value]="occasion">{{ occasion }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+@if (city(); as city) {
+  <p class="city">
+    Going to <strong>{{ city.name }}</strong>
+    <button type="button" class="quiet" (click)="this.city.set(undefined)">
+      Choose another city
+    </button>
+  </p>
+} @else {
+  <app-city-search (chosen)="city.set($event)" />
+}
+
+@if (store.failed()) {
+  <p role="alert">
+    Your clothes could not be loaded. Check your internet connection and try again.
+  </p>
+  <button type="button" (click)="store.reload()">Try again</button>
+} @else if (forecast.error()) {
+  <p role="alert">The forecast could not be loaded. Please try again.</p>
+  <button type="button" (click)="forecast.reload()">Try again</button>
+} @else if (forecast.isLoading() || (store.isLoading() && store.items().length === 0)) {
+  <p role="status">Planning your trip…</p>
+} @else if (plan(); as plan) {
+  @if (plan.items.length > 0) {
+    <section class="suitcase" aria-labelledby="suitcase">
+      <h2 id="suitcase">Pack {{ plan.items.length }} pieces</h2>
+      <p>Tick each piece when it is in your suitcase.</p>
+      <ul>
+        @for (item of plan.items; track item.id) {
+          <li>
+            <label><input type="checkbox" /> {{ item.name }}</label>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @for (day of plan.days; track day.weather.date) {
+    <section class="day">
+      <header>
+        <h2>{{ day.weather.date | date: 'EEEE, d MMMM' }}</h2>
+        <p>
+          <app-weather-icon [description]="day.weather.description" />
+          {{ day.weather.low | number: '1.0-0' }} to {{ day.weather.high | number: '1.0-0' }}°C,
+          {{ day.weather.description }}
+        </p>
+      </header>
+      @if (day.outfit; as outfit) {
+        <app-outfit-items [items]="outfit.items" />
+      } @else {
+        <app-missing-pieces [missing]="day.missing" />
+      }
+    </section>
+  }
+}
