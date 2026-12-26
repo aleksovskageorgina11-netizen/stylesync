@@ -1,0 +1,12 @@
+<div role="group" aria-labelledby="mood">
+  <span id="mood">Today I feel</span>
+  @for (theme of themes; track theme) {
+    <button
+      type="button"
+      [attr.aria-pressed]="store.theme() === theme"
+      (click)="store.choose(theme)"
+    >
+      {{ theme }}
+    </button>
+  }
+</div>

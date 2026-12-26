@@ -1,5 +1,8 @@
 <div class="now">
-  <div role="status">
+  @if (store.current(); as weather) {
+    <app-weather-icon [description]="weather.description" />
+  }
+  <div role="status" class="weather">
     <strong>{{ store.city().name }}</strong>
     @if (store.current(); as weather) {
       {{ weather.temperature }}°C, {{ weather.description }}

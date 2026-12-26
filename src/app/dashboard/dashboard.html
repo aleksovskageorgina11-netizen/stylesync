@@ -1,5 +1,8 @@
-<h1>Today</h1>
-<app-weather-panel />
+<section class="welcome">
+  <p>{{ now | date: 'EEEE, d MMMM' }}</p>
+  <h1>{{ greeting }}</h1>
+  <app-weather-panel />
+</section>
 
 @if (wardrobe.failed()) {
   <p role="alert">
@@ -14,7 +17,11 @@
   } @else {
     <p>Best casual outfits for this weather. <a routerLink="/outfits">Plan another occasion</a></p>
     @for (outfit of today.outfits; track $index) {
-      <app-outfit-card [outfit]="outfit" [title]="$first ? 'Wear this today' : 'Or this'" />
+      <app-outfit-card
+        [outfit]="outfit"
+        [title]="$first ? 'Wear this today' : 'Or this'"
+        [featured]="$first"
+      />
     }
   }
 } @else if (weather.failed()) {

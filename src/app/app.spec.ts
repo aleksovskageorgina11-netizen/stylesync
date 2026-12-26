@@ -31,7 +31,7 @@ describe('StyleSync navigation', () => {
   }
 
   it('sends the empty address to the dashboard', async () => {
-    expect(await headingAt('/')).toBe('Today');
+    expect(await headingAt('/')).toMatch(/^Good (morning|afternoon|evening)$/);
     expect(TestBed.inject(Router).url).toBe('/dashboard');
   });
 

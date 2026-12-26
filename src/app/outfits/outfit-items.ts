@@ -12,4 +12,6 @@ import { ItemPhoto } from '../wardrobe/item-photo';
 })
 export class OutfitItems {
   readonly items = input.required<readonly ClothingItem[]>();
+  /** Shows the first piece much larger than the others. */
+  readonly featured = input(false);
 }

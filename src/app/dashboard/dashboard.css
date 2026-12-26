@@ -1,3 +1,22 @@
+.welcome {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  padding-bottom: clamp(0.5rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.welcome p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.welcome h1 {
+  margin: 0.25rem 0 1.5rem;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  line-height: 1.05;
+}
+
 ul {
   display: flex;
   flex-wrap: wrap;

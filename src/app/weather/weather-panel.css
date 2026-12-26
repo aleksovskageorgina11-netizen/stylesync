@@ -10,6 +10,10 @@
   gap: 0.5rem 1rem;
 }
 
+.weather {
+  font-size: 1.2rem;
+}
+
 .source {
   margin: 0.4rem 0 0;
   color: var(--muted);

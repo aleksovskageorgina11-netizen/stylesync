@@ -1,12 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { CitySearch } from './city-search';
 import { City } from './open-meteo';
+import { WeatherIcon } from './weather-icon';
 import { WeatherStore } from './weather-store';
 
 /** Shows the weather in the chosen city, and lets the user choose another one. */
 @Component({
   selector: 'app-weather-panel',
-  imports: [CitySearch],
+  imports: [CitySearch, WeatherIcon],
   templateUrl: './weather-panel.html',
   styleUrl: './weather-panel.css',
 })

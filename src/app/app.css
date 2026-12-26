@@ -2,6 +2,7 @@
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
+  z-index: 1;
   transform: translateY(-200%);
 }
 
@@ -22,7 +23,7 @@ header {
 .logo {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: 1.9rem;
   text-decoration: none;
 }
 
@@ -46,11 +47,21 @@ nav a.active {
 }
 
 main {
-  max-width: 70rem;
+  max-width: 76rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
 }
 
 main:focus {
   outline: none;
+}
+
+/* On a phone: the logo and the button share a line, with the menu below them. */
+@media (max-width: 40rem) {
+  nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
 }

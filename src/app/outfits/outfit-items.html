@@ -1,4 +1,4 @@
-<ul>
+<ul [class.featured]="featured()">
   @for (item of items(); track item.id) {
     <li>
       <app-item-photo [item]="item" />

@@ -12,4 +12,6 @@ import { OutfitItems } from './outfit-items';
 export class OutfitCard {
   readonly outfit = input.required<Outfit>();
   readonly title = input.required<string>();
+  /** Shows the first piece much larger, like a photo in a magazine. */
+  readonly featured = input(false);
 }

@@ -3,7 +3,7 @@
   <p>{{ outfit().score }} of 100 points</p>
 </header>
 
-<app-outfit-items [items]="outfit().items" />
+<app-outfit-items [items]="outfit().items" [featured]="featured()" />
 
 <ul class="reasons">
   @for (reason of outfit().reasons; track reason) {

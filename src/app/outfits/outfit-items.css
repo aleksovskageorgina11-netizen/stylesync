@@ -11,3 +11,40 @@ a {
   display: block;
   margin-top: 0.4rem;
 }
+
+/* One large photo, with the other pieces in two columns next to it. */
+.featured {
+  grid-template-columns: 1fr 1fr;
+}
+
+.featured li {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured li:first-child {
+  grid-column: span 2;
+}
+
+@media (min-width: 45rem) {
+  .featured {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .featured li:first-child {
+    grid-column: 1;
+    grid-row: span 2;
+    --photo-shape: auto; /* as tall as the two rows next to it */
+  }
+
+  /* An outfit with a dress has one piece less, so its last photo fills the empty place. */
+  .featured li:nth-child(4):last-child {
+    grid-column: span 2;
+    --photo-shape: 3 / 2;
+    --photo-fit: contain; /* a wide box would cut off the top and bottom */
+  }
+
+  .featured li:first-child app-item-photo {
+    flex: 1;
+  }
+}

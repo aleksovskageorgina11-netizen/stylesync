@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { appConfig } from '../app.config';
 import { SUPABASE } from '../shared/supabase';
 import { FakeSupabase, row } from '../testing/fake-supabase';
+import { greeting } from './greeting';
 
 describe('Dashboard', () => {
   let database: FakeSupabase;
@@ -59,6 +60,28 @@ describe('Dashboard', () => {
     expect(cards[0]).toContain('Wear this today');
     expect(cards[0]).toContain('jumper');
     expect(cards[1]).toContain('shirt');
+  });
+
+  it('shows only the best outfit large', async () => {
+    await open();
+    forecast().flush({ current: { temperature_2m: 2, weather_code: 0 } });
+    await harness.fixture.whenStable();
+    const lists = [...page().querySelectorAll('app-outfit-items ul')];
+    expect(lists.map((list) => list.classList.contains('featured'))).toEqual([true, false]);
+  });
+
+  it('greets the user with the date', async () => {
+    await open();
+    expect(page().querySelector('.welcome')?.textContent).toContain('Thursday, 24 December');
+    const at = (hour: number) => greeting(new Date(2026, 11, 24, hour));
+    expect([4, 5, 11, 12, 17, 18].map(at)).toEqual([
+      'Good evening',
+      'Good morning',
+      'Good morning',
+      'Good afternoon',
+      'Good afternoon',
+      'Good evening',
+    ]);
   });
 
   it('does not guess an outfit before the weather is known', async () => {

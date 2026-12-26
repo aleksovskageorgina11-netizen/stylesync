@@ -1,0 +1,13 @@
+<svg viewBox="0 0 48 48" aria-hidden="true">
+  @if (isClear()) {
+    <circle cx="24" cy="24" r="8" />
+    <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" />
+  } @else {
+    <path d="M14 31a8 8 0 0 1 1-16 11 11 0 0 1 21 3 6.5 6.5 0 0 1-1 13z" />
+    @if (isSnow()) {
+      <path d="M17 38h.01M24 41h.01M31 38h.01" />
+    } @else if (isRain()) {
+      <path d="M18 36l-2 6M25 36l-2 6M32 36l-2 6" />
+    }
+  }
+</svg>
