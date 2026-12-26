@@ -1,4 +1,4 @@
-import { Category, ClothingItem, Occasion } from '../../wardrobe/clothing-item';
+import { Category, ClothingItem, Occasion, Season } from '../../wardrobe/clothing-item';
 import { addAccessories } from './accessories';
 import { findClash } from './color-rules';
 import { buildCombinations, missingCategories } from './combinations';
@@ -21,20 +21,33 @@ export interface OutfitResult {
   readonly missing: readonly Category[];
 }
 
-/** The outfit generator: keep what is wearable, combine it, score it, pick the best and add a bag. */
+/** The outfit generator: rank every outfit, pick the best and add a bag. */
 export function generateOutfits(request: OutfitRequest): OutfitResult {
   const { wardrobe, weather, occasion, date, count } = request;
   const season = seasonOf(date);
+  const { outfits, missing } = rankOutfits(wardrobe, weather, occasion, season);
+  return {
+    outfits: addAccessories(pickVaried(outfits, count), wardrobe, occasion, season),
+    missing,
+  };
+}
+
+/** Every possible outfit, best first: keep what is wearable, combine it and score it. */
+export function rankOutfits(
+  wardrobe: readonly ClothingItem[],
+  weather: Weather,
+  occasion: Occasion,
+  season: Season,
+): OutfitResult {
   const withCoat = needsCoat(weather);
   const wearable = wardrobe.filter((item) => isWearable(item, weather, season));
 
   const missing = missingCategories(wearable, withCoat);
   if (missing.length > 0) return { outfits: [], missing };
 
-  const ranked = withoutClashes(buildCombinations(wearable, withCoat))
+  const outfits = withoutClashes(buildCombinations(wearable, withCoat))
     .map((items) => scoreOutfit(items, weather, occasion))
     .sort((a, b) => b.score - a.score);
-  const outfits = addAccessories(pickVaried(ranked, count), wardrobe, occasion, season);
   return { outfits, missing: [] };
 }
 

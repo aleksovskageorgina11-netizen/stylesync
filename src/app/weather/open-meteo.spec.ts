@@ -1,4 +1,4 @@
-import { parseCities, parseCurrentWeather } from './open-meteo';
+import { parseCities, parseCurrentWeather, parseForecast } from './open-meteo';
 
 const answer = (temperature: number, code: number) => ({
   current: { time: '2026-12-24T20:00', temperature_2m: temperature, weather_code: code },
@@ -22,6 +22,29 @@ describe('parseCurrentWeather', () => {
   it('refuses an answer without a temperature', () => {
     expect(() => parseCurrentWeather({ current: {} })).toThrow('needs a temperature');
     expect(() => parseCurrentWeather('oops')).toThrow('Expected an object');
+  });
+});
+
+describe('parseForecast', () => {
+  const daily = {
+    time: ['2026-12-27', '2026-12-28'],
+    temperature_2m_min: [-1, 2],
+    temperature_2m_max: [6, 9.5],
+    weather_code: [0, 61],
+  };
+
+  it('puts the lists together, one day at a time', () => {
+    expect(parseForecast({ daily })).toEqual([
+      { date: '2026-12-27', low: -1, high: 6, description: 'clear sky', wet: false },
+      { date: '2026-12-28', low: 2, high: 9.5, description: 'rain', wet: true },
+    ]);
+  });
+
+  it('refuses a day without a temperature, or a missing list', () => {
+    expect(() => parseForecast({ daily: { ...daily, temperature_2m_max: [6] } })).toThrow(
+      'Each day needs',
+    );
+    expect(() => parseForecast({ daily: { time: [] } })).toThrow('needs a list');
   });
 });
 
