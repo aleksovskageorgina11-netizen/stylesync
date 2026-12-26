@@ -113,7 +113,7 @@ describe('Wardrobe pages', () => {
     await change('Main color', 'beige');
     await change('Style', 'old money');
     await change('Warmth', '4');
-    for (const label of ['spring', 'autumn', 'casual', 'Waterproof']) field(label).click();
+    for (const label of ['spring', 'autumn', 'casual', 'sport', 'Waterproof']) field(label).click();
   }
 
   it('saves a complete item and returns to the wardrobe', async () => {
@@ -128,7 +128,7 @@ describe('Wardrobe pages', () => {
         warmth: 4,
         waterproof: true,
         seasons: ['spring', 'autumn'],
-        occasions: ['casual'],
+        occasions: ['casual', 'sport'],
         image_url: null,
       },
     ]);
@@ -152,7 +152,7 @@ describe('Wardrobe pages', () => {
   const photo = 'https://example.com/clothes/blazer.jpg';
 
   it('opens the edit form with the saved values', async () => {
-    database.rows = [row({ waterproof: true })];
+    database.rows = [row({ waterproof: true, occasions: ['business', 'sport'] })];
     await open('/wardrobe/1/edit');
     expect(page().querySelector('h1')?.textContent).toBe('Edit item');
     expect(
@@ -161,7 +161,7 @@ describe('Wardrobe pages', () => {
     const checked = [...page().querySelectorAll('input:checked')].map((box) =>
       box.closest('label')?.textContent?.trim(),
     );
-    expect(checked).toEqual(['autumn', 'business', 'Waterproof']);
+    expect(checked).toEqual(['autumn', 'business', 'sport', 'Waterproof']);
   });
 
   it('saves only the edited item, keeps its photo and returns to it', async () => {

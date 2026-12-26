@@ -32,7 +32,7 @@ export const emptyItem: ItemFormModel = {
   warmth: '',
   waterproof: false,
   seasons: { spring: false, summer: false, autumn: false, winter: false },
-  occasions: { casual: false, formal: false, business: false, evening: false },
+  occasions: { casual: false, formal: false, business: false, evening: false, sport: false },
 };
 
 export const itemSchema = schema<ItemFormModel>((p) => {
@@ -76,6 +76,7 @@ export function toFormModel(item: ClothingItem): ItemFormModel {
       formal: forOccasion('formal'),
       business: forOccasion('business'),
       evening: forOccasion('evening'),
+      sport: forOccasion('sport'),
     },
   };
 }

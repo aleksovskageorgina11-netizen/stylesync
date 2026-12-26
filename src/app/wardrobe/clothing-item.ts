@@ -1,4 +1,4 @@
-// These lists must match the check rules in supabase/schema.sql.
+// These lists must match the check rules in supabase/schema.sql and supabase/sport-occasion.sql.
 export const CATEGORIES = ['top', 'bottom', 'dress', 'outerwear', 'shoes', 'accessory'] as const;
 export const COLORS = [
   'black',
@@ -17,7 +17,7 @@ export const COLORS = [
   'orange',
 ] as const;
 export const SEASONS = ['spring', 'summer', 'autumn', 'winter'] as const;
-export const OCCASIONS = ['casual', 'formal', 'business', 'evening'] as const;
+export const OCCASIONS = ['casual', 'formal', 'business', 'evening', 'sport'] as const;
 export const STYLES = ['smart casual', 'streetwear', 'elegant', 'old money'] as const;
 export const WARMTH_LABELS = ['Very light', 'Light', 'Medium', 'Warm', 'Very warm'] as const;
 
