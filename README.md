@@ -16,6 +16,9 @@ I wrote the project idea and proposal, set up GitHub, Netlify and Supabase, adde
 - **Outfits:** suggestions for an occasion and the weather, with points and reasons
 - **Weather:** the current weather for a city you choose
 - **Favorites:** save outfits, look at them later and remove them
+- **Statistics:** the wardrobe in numbers, and what each occasion still needs
+- **Packing list:** an outfit for each day of a trip, from the real forecast, and one list of what to pack
+- **Three looks:** elegant, soft or luxe, to fit your mood
 - **Login:** everyone can look around, but only the owner can add, edit and delete clothes, and save favorites
 
 ## How the outfit generator works
@@ -46,7 +49,7 @@ The code is in `src/app/outfits/engine`. It is made of small functions, and each
 
 ## Data
 
-There are two tables, created by `supabase/schema.sql`. The rules for who may change them are in `supabase/login.sql` and `supabase/edit-and-delete.sql`.
+There are two tables, created by `supabase/schema.sql`. The rules for who may change them are in `supabase/login.sql` and `supabase/edit-and-delete.sql`. `supabase/sport-occasion.sql` adds sport as an occasion.
 
 - `clothing_items`: name, category, color, seasons, occasions, style, warmth (1 to 5), waterproof and photo
 - `favorite_outfits`: name, occasion and the ids of the clothes in the outfit
@@ -73,7 +76,8 @@ npm test
 ## What it can't do yet
 
 - There is only one owner. Other people can look around, but they can't make their own wardrobe.
-- It uses the weather at this moment, not the forecast for later in the day.
+- The Outfits page uses the weather at this moment, not the forecast for later in the day.
+- There is no weekly plan yet. That would be the next feature.
 ## How I used AI
 
 I used **Claude** through the whole project:
