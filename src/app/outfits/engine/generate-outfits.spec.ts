@@ -110,7 +110,36 @@ describe('generateOutfits', () => {
     const shirt = item('shirt', 'top', { warmth: 3 });
     const loafers = item('loafers', 'shoes');
     const result = generate({ wardrobe: [...basics, shirt, loafers], count: 2 });
+    expect(ids(result)).toEqual(['jumper+jeans+boots+coat', 'shirt+jeans+loafers+coat']);
+  });
+
+  it('changes the shoes too when others are nearly as good', () => {
+    // The loafers are lighter: 50 * 0.25 / 4 = 3.125 points less, but the boots are a repeat (-5).
+    const shirt = item('shirt', 'top');
+    const loafers = item('loafers', 'shoes', { warmth: 3 });
+    const result = generate({ wardrobe: [...basics, shirt, loafers], count: 2 });
+    expect(ids(result)).toEqual(['jumper+jeans+boots+coat', 'shirt+jeans+loafers+coat']);
+    expect(result.outfits.map((o) => o.score)).toEqual([100, 97]);
+  });
+
+  it('repeats good shoes when the others are much worse', () => {
+    const shirt = item('shirt', 'top');
+    const heels = item('heels', 'shoes', { warmth: 2 }); // 6.25 points less
+    const result = generate({ wardrobe: [...basics, shirt, heels], count: 2 });
     expect(ids(result)).toEqual(['jumper+jeans+boots+coat', 'shirt+jeans+boots+coat']);
+  });
+
+  it('only adds outfits at the end when more are asked for', () => {
+    const wardrobe = [
+      ...basics,
+      item('shirt', 'top', { warmth: 3 }),
+      item('vest', 'top', { warmth: 2 }),
+      item('loafers', 'shoes', { warmth: 3 }),
+    ];
+    const six = ids(generate({ wardrobe, count: 6 }));
+    expect(six).toHaveLength(6);
+    expect(new Set(six).size).toBe(6);
+    expect(ids(generate({ wardrobe, count: 3 }))).toEqual(six.slice(0, 3));
   });
 
   it('never suggests more outfits than asked for', () => {

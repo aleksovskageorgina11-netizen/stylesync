@@ -91,6 +91,28 @@ describe('Outfits page', () => {
     expect(outfits()[0]).toBe('blouse+jeans+boots+coat');
   });
 
+  it('shows three more outfits with each click, until there are no more', async () => {
+    database.rows = [
+      ...['a', 'b', 'c', 'd', 'e'].map((name) => item(name, 'top')),
+      item('jeans', 'bottom'),
+      item('boots', 'shoes'),
+      item('coat', 'outerwear'),
+    ];
+    await open();
+    const first = outfits();
+    expect(first).toHaveLength(3);
+
+    click('Show more outfits');
+    await harness.fixture.whenStable();
+    expect(outfits()).toHaveLength(5);
+    expect(outfits().slice(0, 3)).toEqual(first);
+    expect(page().textContent).toContain('Outfits shown: 5');
+    expect(page().textContent).not.toContain('Show more outfits');
+
+    await change('occasion', 'sport');
+    expect(outfits()).toHaveLength(3);
+  });
+
   it('leaves out the coat when it gets warmer', async () => {
     await open();
     await change('temperature', '15');

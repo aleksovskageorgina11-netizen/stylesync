@@ -19,6 +19,9 @@ interface Plan {
   readonly raining: boolean;
 }
 
+/** How many outfits to show at first, and to add with each click. */
+const OUTFITS_PER_CLICK = 3;
+
 const START: Plan = { occasion: 'casual', temperature: 5, raining: false };
 
 @Component({
@@ -51,16 +54,29 @@ export class OutfitsPage {
     max(p.temperature, 45, { message: 'Enter at most 45 °C.' });
   });
 
+  /** Starts from the beginning again when the plan changes. */
+  readonly #count = linkedSignal({
+    source: this.#plan,
+    computation: () => OUTFITS_PER_CLICK,
+  });
+
   /** Worked out again whenever the plan or the wardrobe changes. null while the plan is not valid. */
   protected readonly result = computed(() => {
     const { occasion, temperature, raining } = this.#plan();
     if (temperature === null || !this.form().valid()) return null;
-    return generateOutfits({
+    const count = this.#count();
+    // Asks for one outfit too many, to know whether there are more to show.
+    const { outfits, missing } = generateOutfits({
       wardrobe: this.store.items(),
       weather: { temperature, raining },
       occasion,
       date: new Date(),
-      count: 3,
+      count: count + 1,
     });
+    return { missing, outfits: outfits.slice(0, count), hasMore: outfits.length > count };
   });
+
+  protected showMore(): void {
+    this.#count.update((count) => count + OUTFITS_PER_CLICK);
+  }
 }

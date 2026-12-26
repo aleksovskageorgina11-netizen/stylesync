@@ -44,18 +44,30 @@ function withoutClashes(combinations: ClothingItem[][]): ClothingItem[][] {
   return matching.length > 0 ? matching : combinations;
 }
 
+/** Points an outfit loses, only for the order, for each piece that an earlier outfit has. */
+const REPEATED_PIECE = 5;
+/** More than any score, so every top and dress gets a turn before one is repeated. */
+const REPEATED_MAIN_PIECE = 1000;
+
 /**
- * The best outfits often differ only in their shoes. This prefers a new top or dress
- * each time, and repeats one only when there are not enough of them.
+ * The best outfits often differ only in their shoes. This starts with the best one, and then
+ * prefers outfits with other pieces. The points that the user sees do not change.
  */
 function pickVaried(ranked: readonly Outfit[], count: number): Outfit[] {
-  const used = new Set<string>();
-  const fresh: Outfit[] = [];
-  const repeats: Outfit[] = [];
-  for (const outfit of ranked) {
-    const main = outfit.items[0].id; // the top or the dress always comes first
-    (used.has(main) ? repeats : fresh).push(outfit);
-    used.add(main);
+  const used = new Set<ClothingItem>();
+  const value = ({ items, score }: Outfit) => {
+    const [main, ...others] = items; // the top or the dress always comes first
+    const repeated = others.filter((item) => used.has(item)).length;
+    return score - repeated * REPEATED_PIECE - (used.has(main) ? REPEATED_MAIN_PIECE : 0);
+  };
+
+  let left = ranked;
+  const picked: Outfit[] = [];
+  while (picked.length < count && left.length > 0) {
+    const best = left.reduce((a, b) => (value(b) > value(a) ? b : a));
+    best.items.forEach((item) => used.add(item));
+    picked.push(best);
+    left = left.filter((outfit) => outfit !== best);
   }
-  return [...fresh, ...repeats].slice(0, count).sort((a, b) => b.score - a.score);
+  return picked;
 }

@@ -36,13 +36,16 @@
   @if (result.missing.length > 0) {
     <app-missing-pieces [missing]="result.missing" />
   } @else {
-    <p role="status">Best outfits found: {{ result.outfits.length }}</p>
+    <p role="status">Outfits shown: {{ result.outfits.length }}</p>
     @for (outfit of result.outfits; track $index) {
       <app-outfit-card [outfit]="outfit" [title]="'Outfit ' + ($index + 1)">
         @if (session.isLoggedIn()) {
           <app-save-button [items]="outfit.items" [occasion]="form.occasion().value()" />
         }
       </app-outfit-card>
+    }
+    @if (result.hasMore) {
+      <button type="button" class="quiet" (click)="showMore()">Show more outfits</button>
     }
   }
 }
