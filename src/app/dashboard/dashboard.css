@@ -20,6 +20,7 @@
 ul {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1rem 3rem;
   margin: 1.5rem 0 0;
   padding: 1.5rem 0 0;

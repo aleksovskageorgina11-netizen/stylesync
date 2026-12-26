@@ -1,0 +1,10 @@
+<h2>{{ title() }}</h2>
+<ul>
+  @for (bar of bars(); track bar.name) {
+    <li>
+      <a routerLink="/wardrobe" [queryParams]="bar.query">{{ bar.name }}</a>
+      <span>{{ bar.count }}</span>
+      <div class="bar" [style.width.%]="bar.width"></div>
+    </li>
+  }
+</ul>

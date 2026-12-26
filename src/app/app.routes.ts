@@ -44,6 +44,11 @@ export const routes: Routes = [
     loadComponent: () => import('./favorites/favorites-page').then((m) => m.FavoritesPage),
   },
   {
+    path: 'statistics',
+    title: 'Statistics | StyleSync',
+    loadComponent: () => import('./statistics/statistics-page').then((m) => m.StatisticsPage),
+  },
+  {
     path: 'login',
     title: 'Log in | StyleSync',
     loadComponent: () => import('./auth/login-page').then((m) => m.LoginPage),

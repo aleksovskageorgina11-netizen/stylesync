@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Session } from '../auth/session';
 import { Category } from '../wardrobe/clothing-item';
 
-const CATEGORY_NAMES: Record<Category, string> = {
+export const CATEGORY_NAMES: Record<Category, string> = {
   top: 'a top',
   bottom: 'a bottom',
   dress: 'a dress',
