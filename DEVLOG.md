@@ -179,3 +179,34 @@ Claude wrote some of the codes, I did the tests for the same features. Also I ch
 * Do a final check and submit my project
 * If I had more time, I would add a weekly plan
 
+
+
+##### *27 December, the final day*
+
+###### \~ What I did
+
+* Checked the live site one last time on my phone and on my laptop, and everything works well
+
+###### \~ What I learned
+
+* The database needs its own rules, so only I can change my clothes
+* A generator is only as good as its data. The black dress came first for an evening out only after I added better shoes, coat and a bag
+* My computer and the live site share one database, so new code must go online quickly
+
+###### \~ What was the hardest
+
+Understanding how the outfit generator gives points: 50 for weather, 30 for occasion and 20 for colors.
+
+###### \~ What I am most proud of
+
+* The statistics page: 75 pieces and 4,068 possible outfits
+* The outfits really look like something I would wear
+
+###### \~ How I used AI
+
+On this chapter I didn’t really used AI.
+
+###### \~ Next
+
+* Submit the project
+* Later I would like to add a weekly plan, and let everyone have their own wardrobe
